@@ -1,0 +1,17 @@
+name: Build APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip image_overlay_app.zip
+      - uses: ArtemSBulgakov/buildozer-action@v1
+        id: bz
+        with:
+          workdir: image_overlay
+          buildozer_version: master
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: ${{ steps.bz.outputs.filename }}
